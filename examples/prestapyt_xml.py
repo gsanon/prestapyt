@@ -1,26 +1,27 @@
-from future import print_function
-from prestapyt import PrestaShopWebService
 from xml.etree import ElementTree
 
+from prestapyt import PrestaShopWebService
 
-prestashop = PrestaShopWebService('http://localhost:8080/api',
-                                  'BVWPFFYBT97WKM959D7AVVD0M4815Y1L')
+prestashop = PrestaShopWebService("http://localhost:8080/api", "BVWPFFYBT97WKM959D7AVVD0M4815Y1L")
 prestashop.debug = True
 
-prestashop.get('')
+prestashop.get("")
 
 print("GET")
-print((ElementTree.tostring(prestashop.get('addresses'))))
-print((ElementTree.tostring(prestashop.get('addresses', resource_id=1))))
-print((ElementTree.tostring(prestashop.get('addresses/1'))))
-print((ElementTree.tostring(prestashop.get('addresses', options={'limit': 1}))))
-print((ElementTree.tostring(prestashop.get('stock_movement_reasons'))))
+print(ElementTree.tostring(prestashop.get("addresses")))
+print(ElementTree.tostring(prestashop.get("addresses", resource_id=1)))
+print(ElementTree.tostring(prestashop.get("addresses/1")))
+print(ElementTree.tostring(prestashop.get("addresses", options={"limit": 1})))
+print(ElementTree.tostring(prestashop.get("stock_movement_reasons")))
 
 print("HEAD")
-print((prestashop.head('addresses')))
+print(prestashop.head("addresses"))
 
 print("EDIT")
-prestashop.edit("addresses", 1, """<prestashop xmlns:ns0="http://www.w3.org/1999/xlink">
+prestashop.edit(
+    "addresses",
+    1,
+    """<prestashop xmlns:ns0="http://www.w3.org/1999/xlink">
 <address>
 	<id>1</id>
 	<id_customer />
@@ -45,7 +46,8 @@ prestashop.edit("addresses", 1, """<prestashop xmlns:ns0="http://www.w3.org/1999
 	<date_add>2012-01-22 12:30:17</date_add>
 	<date_upd>2012-01-22 12:30:17</date_upd>
 </address>
-</prestashop>""")
+</prestashop>""",
+)
 
 print("ADD")
 address = """
@@ -78,8 +80,8 @@ address = """
 """
 
 # print "DELETE"
-#prestashop.delete('stock_movement_reasons', resource_ids=4)
-#prestashop.delete('stock_movement_reasons', resource_ids=[6,7])
+# prestashop.delete('stock_movement_reasons', resource_ids=4)
+# prestashop.delete('stock_movement_reasons', resource_ids=[6,7])
 
-prestashop.add('addresses', address)
-#import pdb; pdb.set_trace()
+prestashop.add("addresses", address)
+# import pdb; pdb.set_trace()

@@ -14,22 +14,40 @@ and then returns the XML ready for you to work with in Python
 
 ## Installation
 
-The easiest way to install prestapyt (needs setuptools):
+### Using pip
 
-    easy_install prestapyt
+The easiest way to install prestapyt:
 
-Or, better, using pip:
+```bash
+pip install prestapyt
+```
 
-    pip install prestapyt
+### Using uv (recommended for development)
 
-If you do not have setuptools, download prestapyt as a .tar.gz or .zip from
-[Prestapyt Source Archives], untar it and run:
+If you're using [uv](https://docs.astral.sh/uv/), the modern Python package manager:
 
-    python setup.py install
+```bash
+uv pip install prestapyt
+```
 
-In order to always be uptodate, the best way is to use pip from this repo with the following command :
+### From source
 
-    pip install --ignore-installed git+https://github.com/prestapyt/prestapyt.git@master
+To install the latest development version:
+
+```bash
+pip install git+https://github.com/prestapyt/prestapyt.git@master
+```
+
+Or with uv:
+
+```bash
+uv pip install git+https://github.com/prestapyt/prestapyt.git@master
+```
+
+## Requirements
+
+- Python 3.10 or higher
+- requests library
 
 ## Usage
 
@@ -117,6 +135,46 @@ content = fd.read()
 fd.close()
 
 prestashop.add('/images/products/123', files=[('image', file_name, content)])
+```
+
+## Development
+
+### Setting up development environment
+
+This project uses [uv](https://docs.astral.sh/uv/) for development. To set up your development environment:
+
+```bash
+# Clone the repository
+git clone https://github.com/prestapyt/prestapyt.git
+cd prestapyt
+
+# Install uv if you haven't already
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Install dependencies (including dev tools)
+uv sync --extra dev
+```
+
+### Running tests
+
+```bash
+uv run pytest
+```
+
+### Running linter
+
+```bash
+# Check for issues
+uv run ruff check .
+
+# Format code
+uv run ruff format .
+```
+
+### Building the package
+
+```bash
+uv build
 ```
 
 ## API Documentation

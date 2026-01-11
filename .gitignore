@@ -1,7 +1,35 @@
-build
-dist
-prestapyt.egg-info
-*.pyc
+# Build artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 tags
 
-*.swp
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# uv
+.uv/
+uv.lock

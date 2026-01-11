@@ -1,4 +1,13 @@
-from .prestapyt import PrestaShopWebService
-from .prestapyt import PrestaShopWebServiceDict
-from .prestapyt import PrestaShopWebServiceError
-from .prestapyt import PrestaShopAuthenticationError
+from .prestapyt import (
+    PrestaShopAuthenticationError as PrestaShopAuthenticationError,
+    PrestaShopWebService as PrestaShopWebService,
+    PrestaShopWebServiceDict as PrestaShopWebServiceDict,
+    PrestaShopWebServiceError as PrestaShopWebServiceError,
+)
+
+__all__ = [
+    "PrestaShopWebService",
+    "PrestaShopWebServiceDict",
+    "PrestaShopWebServiceError",
+    "PrestaShopAuthenticationError",
+]
